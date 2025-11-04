@@ -29,7 +29,7 @@ export default function Home() {
             </p>
 
             <div className="bg-white/70 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-purple-100">
-              <h3 className="font-semibold text-purple-700 mb-4 text-xl">What You'll Build:</h3>
+              <h3 className="font-semibold text-purple-700 mb-4 text-xl">What You&apos;ll Build:</h3>
               <ul className="space-y-3 text-left">
                 <li className="flex items-start gap-3">
                   <span className="text-purple-500 font-bold">✓</span>
