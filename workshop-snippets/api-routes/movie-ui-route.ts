@@ -1,12 +1,14 @@
 // app/api/movie-ui/route.ts - Generative UI (Module 2.3)
-import { anthropic } from '@ai-sdk/anthropic';
+import { openai } from '@ai-sdk/openai';
 import { streamObject } from 'ai';
 import { z } from 'zod';
 
 export const maxDuration = 30;
 
-// Discriminated union schema - AI picks which type to return!
-const MovieUISchema = z.discriminatedUnion('type', [
+// Wrap discriminated union in an object for OpenAI compatibility
+// OpenAI requires the top-level schema to be an object, not a union
+const MovieUISchema = z.object({
+  response: z.discriminatedUnion('type', [
   z.object({
     type: z.literal('single-movie'),
     title: z.string(),
@@ -36,13 +38,14 @@ const MovieUISchema = z.discriminatedUnion('type', [
     context: z.string().describe('What this stat means'),
     examples: z.array(z.string()).describe('2-3 example movies or facts'),
   }),
-]);
+]).describe('The movie UI response - AI picks which type to return'),
+});
 
 export async function POST(req: Request) {
   const { prompt } = await req.json();
 
   const result = streamObject({
-    model: anthropic('claude-3-5-sonnet-20241022'),
+    model: openai('gpt-4.1'),
     schema: MovieUISchema,
     system: `You are a movie expert. Based on the user's question, choose the best UI format:
     - Use type "single-movie" for discussing one specific movie in detail

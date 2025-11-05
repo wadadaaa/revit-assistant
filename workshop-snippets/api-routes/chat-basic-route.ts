@@ -1,6 +1,6 @@
 // app/api/chat/route.ts - Basic Chat (Module 1.2)
-import { anthropic } from '@ai-sdk/anthropic';
-import { streamText } from 'ai';
+import { convertToModelMessages, streamText } from 'ai';
+import { openai } from '@ai-sdk/openai';
 
 export const maxDuration = 30;
 
@@ -8,7 +8,7 @@ export async function POST(req: Request) {
   const { messages } = await req.json();
 
   const result = streamText({
-    model: anthropic('claude-3-5-sonnet-20241022'),
+    model: openai('gpt-4.1'),
     system: `You are CineMatch AI, an enthusiastic and knowledgeable movie and TV expert.
 
 Your personality:
@@ -23,8 +23,8 @@ When discussing movies:
 - Mention similar movies they might enjoy
 - Be conversational and engaging
 - Ask clarifying questions to understand their taste better`,
-    messages,
+    messages: convertToModelMessages(messages),
   });
 
-  return result.toDataStreamResponse();
+  return result.toUIMessageStreamResponse();
 }

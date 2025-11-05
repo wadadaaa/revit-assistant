@@ -1,5 +1,5 @@
 // app/api/watchlist/route.ts - Structured Watchlists (Module 2.2)
-import { anthropic } from '@ai-sdk/anthropic';
+import { openai } from '@ai-sdk/openai';
 import { streamObject } from 'ai';
 import { z } from 'zod';
 
@@ -25,7 +25,7 @@ export async function POST(req: Request) {
   const { prompt } = await req.json();
 
   const result = streamObject({
-    model: anthropic('claude-3-5-sonnet-20241022'),
+    model: openai('gpt-4.1'),
     schema: WatchlistSchema,
     system: 'You are a movie curator creating themed watchlists. Be creative and thoughtful.',
     prompt: `Create a movie watchlist based on: "${prompt}"`,

@@ -1,14 +1,27 @@
-// app/page.tsx - Agent with Tool Visualization (Module 3.3)
+// app/agent/page.tsx - Agent with Tool Visualization (Module 3.3)
 'use client';
 
-import { useChat } from 'ai/react';
+import { UIMessage, useChat } from '@ai-sdk/react';
 import { ChatMessage } from '@/components/ChatMessage';
 import { ChatInput } from '@/components/ChatInput';
 import { ToolInvocation } from '@/components/ToolInvocation';
 import { LoadingIndicator } from '@/components/LoadingIndicator';
+import { DefaultChatTransport } from 'ai';
+import { useState } from 'react';
 
-export default function Home() {
-  const { messages, input, handleInputChange, handleSubmit, isLoading } = useChat();
+export default function AgentPage() {
+  const [input, setInput] = useState('');
+  const { messages, sendMessage, status } = useChat({
+    transport: new DefaultChatTransport({
+      api: '/api/agent',  // Points to our agent endpoint!
+    })
+  });
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    await sendMessage({ text: input });
+    setInput('');  // Clear input after sending
+  };
 
   return (
     <div className="flex flex-col h-screen max-w-4xl mx-auto p-4 bg-gradient-to-b from-purple-50 to-white">
@@ -30,34 +43,51 @@ export default function Home() {
           </div>
         )}
 
-        {messages.map((message) => (
+        {messages.map((message: UIMessage) => (
           <div key={message.id}>
-            {/* Regular Message */}
-            {message.content && (
-              <ChatMessage role={message.role} content={message.content} />
-            )}
+            {/* Render message parts */}
+            {message.parts.map((part, idx) => {
+              // Render text content
+              if (part.type === 'text') {
+                return (
+                  <ChatMessage
+                    key={idx}
+                    role={message.role}
+                    content={part.text}
+                  />
+                );
+              }
 
-            {/* Tool Invocations - Show what the agent is doing! */}
-            {message.toolInvocations?.map((tool) => (
-              <ToolInvocation
-                key={tool.toolCallId}
-                toolName={tool.toolName}
-                args={tool.args}
-                result={tool.result}
-                state={tool.state}
-              />
-            ))}
+              // Render tool invocations
+              if (part.type.startsWith('tool-')) {
+                // Type assertion to access tool-specific properties
+                const toolPart = part as any;
+
+                return (
+                  <ToolInvocation
+                    key={idx}
+                    toolName={toolPart.type.replace('tool-', '')}  // Remove 'tool-' prefix
+                    args={toolPart.input}                           // All input args
+                    result={toolPart.output}                        // Tool output
+                    state={toolPart.state === 'output-available' ? 'output-available' : 'call'}
+                  />
+                );
+              }
+
+              return null;
+            })}
           </div>
         ))}
 
-        {isLoading && <LoadingIndicator message="Agent is working with TMDB API..." />}
+        {status === 'submitted' && <LoadingIndicator message="Agent is working with TMDB API..." />}
+        {status === 'error' && <p className="text-red-500">An error occurred. Please try again.</p>}
       </div>
 
       <ChatInput
         value={input}
-        onChange={handleInputChange}
+        onChange={(e) => setInput(e.currentTarget.value)}
         onSubmit={handleSubmit}
-        disabled={isLoading}
+        disabled={status === 'submitted'}
         placeholder="Ask the agent to find movies..."
       />
     </div>

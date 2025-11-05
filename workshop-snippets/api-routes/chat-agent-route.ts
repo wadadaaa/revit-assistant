@@ -1,6 +1,6 @@
-// app/api/chat/route.ts - Agent with TMDB Tools (Module 3.2)
-import { anthropic } from '@ai-sdk/anthropic';
-import { streamText, tool } from 'ai';
+// app/api/agent/route.ts - Agent with TMDB Tools (Module 3.2)
+import { convertToModelMessages, stepCountIs, streamText, tool } from 'ai';
+import { openai } from '@ai-sdk/openai';
 import { z } from 'zod';
 
 export const maxDuration = 30;
@@ -12,7 +12,7 @@ export async function POST(req: Request) {
   const { messages } = await req.json();
 
   const result = streamText({
-    model: anthropic('claude-3-5-sonnet-20241022'),
+    model: openai('gpt-4.1'),
     system: `You are CineMatch AI, an autonomous movie agent with access to the TMDB database.
 
 When users ask about movies:
@@ -22,11 +22,11 @@ When users ask about movies:
 4. Use getTrending to discover what's popular now
 
 Always explain what you're doing and share interesting insights from the data.`,
-    messages,
+    messages: convertToModelMessages(messages),
     tools: {
       searchMovies: tool({
         description: 'Search for movies by title in the TMDB database',
-        parameters: z.object({
+        inputSchema: z.object({
           query: z.string().describe('Movie title to search for'),
         }),
         execute: async ({ query }) => {
@@ -49,7 +49,7 @@ Always explain what you're doing and share interesting insights from the data.`,
 
       getMovieDetails: tool({
         description: 'Get detailed information about a specific movie including cast, runtime, and budget',
-        parameters: z.object({
+        inputSchema: z.object({
           movieId: z.number().describe('TMDB movie ID'),
         }),
         execute: async ({ movieId }) => {
@@ -76,7 +76,7 @@ Always explain what you're doing and share interesting insights from the data.`,
 
       getRecommendations: tool({
         description: 'Get movie recommendations similar to a specific movie',
-        parameters: z.object({
+        inputSchema: z.object({
           movieId: z.number().describe('TMDB movie ID to base recommendations on'),
         }),
         execute: async ({ movieId }) => {
@@ -99,7 +99,7 @@ Always explain what you're doing and share interesting insights from the data.`,
 
       getTrending: tool({
         description: 'Get currently trending movies and TV shows',
-        parameters: z.object({
+        inputSchema: z.object({
           mediaType: z.enum(['movie', 'tv', 'all']).describe('Type of media to get'),
           timeWindow: z.enum(['day', 'week']).describe('Trending period'),
         }),
@@ -121,8 +121,8 @@ Always explain what you're doing and share interesting insights from the data.`,
         }
       }),
     },
-    maxSteps: 5, // Enable agent mode - allows multiple tool calls
+    stopWhen: stepCountIs(5), // Enable agent mode - allows multiple tool calls
   });
 
-  return result.toDataStreamResponse();
+  return result.toUIMessageStreamResponse();
 }

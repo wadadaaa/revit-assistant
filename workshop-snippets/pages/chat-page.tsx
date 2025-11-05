@@ -1,13 +1,21 @@
 // app/page.tsx - Chat Interface (Module 1.3)
 'use client';
 
-import { useChat } from 'ai/react';
+import { useChat } from '@ai-sdk/react';
 import { ChatMessage } from '@/components/ChatMessage';
 import { ChatInput } from '@/components/ChatInput';
 import { LoadingIndicator } from '@/components/LoadingIndicator';
+import { useState } from 'react';
 
 export default function Home() {
-  const { messages, input, handleInputChange, handleSubmit, isLoading } = useChat();
+  const [input, setInput] = useState('');
+  const { messages, sendMessage, status } = useChat();
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    await sendMessage({ text: input });
+    setInput('');  // Clear input after sending
+  };
 
   return (
     <div className="flex flex-col h-screen max-w-4xl mx-auto p-4 bg-gradient-to-b from-purple-50 to-white">
@@ -30,22 +38,29 @@ export default function Home() {
         )}
 
         {messages.map((message) => (
-          <ChatMessage
-            key={message.id}
-            role={message.role}
-            content={message.content}
-          />
+          <div key={message.id}>
+            {message.parts.map((part) =>
+              part.type === 'text' ? (
+                <ChatMessage
+                  key={message.id}
+                  role={message.role}
+                  content={part.text}
+                />
+              ) : null
+            )}
+          </div>
         ))}
 
-        {isLoading && <LoadingIndicator message="CineMatch is thinking..." />}
+        {status === 'submitted' && <LoadingIndicator message="CineMatch is thinking..." />}
+        {status === 'error' && <p className="text-red-500">An error occurred. Please try again.</p>}
       </div>
 
       {/* Input Form */}
       <ChatInput
         value={input}
-        onChange={handleInputChange}
+        onChange={(e) => setInput(e.currentTarget.value)}
         onSubmit={handleSubmit}
-        disabled={isLoading}
+        disabled={status === 'submitted'}
         placeholder="Ask about movies, TV shows, or get recommendations..."
       />
     </div>

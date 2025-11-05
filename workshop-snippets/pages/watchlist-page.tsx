@@ -1,7 +1,7 @@
 // app/watchlist/page.tsx - Structured Watchlists (Module 2.2)
 'use client';
 
-import { experimental_useObject as useObject } from 'ai/react';
+import { experimental_useObject as useObject } from '@ai-sdk/react';
 import { z } from 'zod';
 
 const WatchlistSchema = z.object({
@@ -39,7 +39,7 @@ export default function WatchlistPage() {
         <input
           name="prompt"
           placeholder="E.g., 'Mind-bending sci-fi movies' or 'Feel-good 90s comedies'"
-          className="w-full p-3 border rounded-lg mb-2"
+          className="w-full p-3 border rounded-lg mb-2 text-gray-900"
         />
         <button
           type="submit"

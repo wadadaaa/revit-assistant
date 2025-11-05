@@ -1,11 +1,13 @@
 // app/movie-ui/page.tsx - Generative UI (Module 2.3)
 'use client';
 
-import { experimental_useObject as useObject } from 'ai/react';
+import { experimental_useObject as useObject } from '@ai-sdk/react';
 import { SingleMovieCard, MovieComparison, MovieStats } from '@/components/MovieUIComponents';
 import { z } from 'zod';
 
-const MovieUISchema = z.discriminatedUnion('type', [
+// Wrap discriminated union in an object for OpenAI compatibility
+const MovieUISchema = z.object({
+  response: z.discriminatedUnion('type', [
   z.object({
     type: z.literal('single-movie'),
     title: z.string(),
@@ -33,7 +35,8 @@ const MovieUISchema = z.discriminatedUnion('type', [
     context: z.string(),
     examples: z.array(z.string()),
   }),
-]);
+]),
+});
 
 export default function MovieUIPage() {
   const { object, submit, isLoading } = useObject({
@@ -57,7 +60,7 @@ export default function MovieUIPage() {
         <input
           name="prompt"
           placeholder="Ask about movies..."
-          className="w-full p-3 border rounded-lg mb-2"
+          className="w-full p-3 border rounded-lg mb-2 text-gray-900"
           disabled={isLoading}
         />
         <button
@@ -70,16 +73,16 @@ export default function MovieUIPage() {
       </form>
 
       {/* AI decides which component to render based on the "type" field! */}
-      {object && (
+      {object?.response && (
         <div className="animate-fade-in">
-          {object.type === 'single-movie' && (
-            <SingleMovieCard {...object} />
+          {object.response.type === 'single-movie' && (
+            <SingleMovieCard {...object.response} />
           )}
-          {object.type === 'comparison' && (
-            <MovieComparison {...object} />
+          {object.response.type === 'comparison' && (
+            <MovieComparison {...object.response} />
           )}
-          {object.type === 'stats' && (
-            <MovieStats {...object} />
+          {object.response.type === 'stats' && (
+            <MovieStats {...object.response} />
           )}
         </div>
       )}

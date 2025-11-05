@@ -1,6 +1,6 @@
 // components/ChatMessage.tsx
 interface ChatMessageProps {
-  role: 'user' | 'assistant';
+  role: string;
   content: string;
 }
 
