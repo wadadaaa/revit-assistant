@@ -20,7 +20,7 @@ Before starting the workshop, make sure you have:
 - **Node.js 18+** installed ([Download here](https://nodejs.org/))
 - **Code Editor** (VS Code recommended)
 - **Git** installed
-- **Anthropic API Key** ([Get one here](https://console.anthropic.com/))
+- **OpenAI API key** ([get one here](https://platform.openai.com/api-keys))
 - **TMDB API Key** ([Get free key here](https://www.themoviedb.org/settings/api)) - takes 2 minutes!
 
 ## 🛠️ Setup Instructions
@@ -29,7 +29,7 @@ Before starting the workshop, make sure you have:
 
 ```bash
 # If cloning from GitHub
-git clone <repository-url>
+git clone https://github.com/nirkaufman/cinematch-ai-starter
 cd cinematch-ai-starter
 
 # Or if you downloaded the zip, extract it and navigate to the folder
@@ -45,7 +45,7 @@ This will install all required packages:
 - `next` - Next.js 14 framework
 - `react` & `react-dom` - React 18
 - `ai` - Vercel AI SDK
-- `@ai-sdk/anthropic` - Anthropic provider for AI SDK
+- `@ai-sdk/openai` - OpenAI provider for AI SDK
 - `zod` - Schema validation
 - TypeScript, Tailwind CSS, and other dev dependencies
 
@@ -61,14 +61,14 @@ cp .env.local.example .env.local
 2. Open `.env.local` and add your API keys:
 
 ```env
-ANTHROPIC_API_KEY=your_actual_anthropic_key
+OPENAI_API_KEY=your_actual_openai_key
 TMDB_API_KEY=your_actual_tmdb_key
 ```
 
 #### How to Get Your API Keys:
 
-**Anthropic API Key:**
-1. Go to [https://console.anthropic.com/](https://console.anthropic.com/)
+**OpenAI API Key:**
+1. Go to [https://platform.openai.com/api-keys](https://console.anthropic.com/)
 2. Sign up or log in
 3. Navigate to API Keys section
 4. Create a new API key
@@ -127,17 +127,17 @@ cinematch-ai-starter/
 
 The workshop is divided into three main sections:
 
-### Hour 1: Foundation - Movie Chat Interface
+### Module 1: Foundation - Movie Chat Interface
 - Set up streaming chat with Claude
 - Implement basic movie recommendations
 - Apply prompt engineering techniques
 
-### Hour 2: Structured Data & Generative UI
+### Module 2: Structured Data & Generative UI
 - Generate structured watchlists with Zod
 - Create discriminated unions for UI selection
 - Build dynamic component rendering
 
-### Hour 3: Autonomous Movie Agent
+### Module 3: Autonomous Movie Agent
 - Integrate real TMDB API
 - Implement tool calling with multiple tools
 - Visualize agent behavior in the UI
@@ -155,7 +155,7 @@ See `workshop-snippets/README.md` for detailed information about each component 
 - **TypeScript** - Type safety
 - **Tailwind CSS** - Utility-first styling
 - **Vercel AI SDK** - AI integration made easy
-- **Anthropic Claude** - Advanced language model
+- **OpenAI Models** - Advanced language model
 - **Zod** - Schema validation
 - **TMDB API** - Real movie data
 
@@ -202,7 +202,6 @@ npm install
 ## 📖 Resources
 
 - [Vercel AI SDK Documentation](https://sdk.vercel.ai/docs)
-- [Anthropic Claude Documentation](https://docs.anthropic.com/)
 - [TMDB API Documentation](https://developers.themoviedb.org/3)
 - [Next.js Documentation](https://nextjs.org/docs)
 - [Tailwind CSS Documentation](https://tailwindcss.com/docs)
