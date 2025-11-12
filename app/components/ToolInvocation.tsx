@@ -66,7 +66,7 @@ export function ToolInvocation({ toolName, args, result, state }: ToolInvocation
         <div className="text-sm text-gray-700">
           <span className="font-medium text-gray-600">Query:</span>
           <span className="ml-2 italic">
-            "{args?.query || args?.task || args?.topic || args?.problem || (args ? JSON.stringify(args) : 'N/A')}"
+            &quot;{args?.query || args?.task || args?.topic || args?.problem || (args ? JSON.stringify(args) : 'N/A')}&quot;
           </span>
         </div>
 
