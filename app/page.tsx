@@ -8,16 +8,26 @@ import { ToolInvocation } from './components/ToolInvocation';
 import { LoadingIndicator } from './components/LoadingIndicator';
 import { ConfirmDialog } from './components/ConfirmDialog';
 import { DefaultChatTransport } from 'ai';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function Home() {
   const [input, setInput] = useState('');
   const [showConfirm, setShowConfirm] = useState(false);
+  const [modelName, setModelName] = useState('');
+  const [isClient, setIsClient] = useState(false);
   const { messages, sendMessage, status } = useChat({
     transport: new DefaultChatTransport({
       api: '/api/agent',
     })
   });
+
+  useEffect(() => {
+    setIsClient(true);
+    fetch('/api/config')
+      .then(res => res.json())
+      .then(data => setModelName(data.modelDisplayName))
+      .catch(() => setModelName('GPT-4o'));
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -45,7 +55,10 @@ export default function Home() {
       {/* Header */}
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+          <button
+            onClick={handleNewChat}
+            className="flex items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer"
+          >
             <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center text-white text-xl font-semibold shadow-sm">
               R
             </div>
@@ -57,7 +70,7 @@ export default function Home() {
                 AI-powered BIM support
               </p>
             </div>
-          </div>
+          </button>
           <div className="flex items-center gap-3">
             <span className="text-xs text-green-600 bg-green-50 px-3 py-1.5 rounded-full font-medium">
               ● Online
@@ -72,28 +85,13 @@ export default function Home() {
           {messages.length === 0 && (
             <div className="flex flex-col items-center justify-center min-h-full py-12">
               <div className="max-w-4xl w-full">
-                <div className="mb-12">
-                  <h2 className="text-4xl font-bold text-gray-900 mb-3">
-                    👋 Hi there, what are we doing today?
-                  </h2>
-                </div>
-
-                <div className="flex gap-3 mb-8">
-                  <button
-                    onClick={() => setInput("Create a parametric family")}
-                    className="px-4 py-2 bg-white border border-gray-200 rounded-lg hover:border-blue-500 hover:shadow-sm transition-all text-sm font-medium text-gray-700"
-                  >
-                    Create a parametric family
-                  </button>
-                  <button
-                    onClick={() => setInput("Fix performance issues")}
-                    className="px-4 py-2 bg-white border border-gray-200 rounded-lg hover:border-blue-500 hover:shadow-sm transition-all text-sm font-medium text-gray-700"
-                  >
-                    Fix performance issues
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                  <div className="mb-12 text-center">
+                      <h2 className="text-4xl font-bold text-gray-900 mb-3">
+                          👋 Hi there, what are we doing today?
+                      </h2>
+                      <p className="text-gray-500">Ask me anything about Revit, BIM, modeling, or workflows</p>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
                       <button
                         onClick={() => setInput("How do I create curtain walls with custom patterns?")}
                         className="bg-white border border-gray-200 rounded-xl p-6 hover:border-blue-500 hover:shadow-md transition-all text-left group"
@@ -139,11 +137,13 @@ export default function Home() {
                   </button>
                 </div>
 
-                <div className="text-center mt-8">
-                  <span className="text-xs text-gray-400">
-                    Powered by GPT-4o
-                  </span>
-                </div>
+                {isClient && modelName && (
+                  <div className="text-center mt-8">
+                    <span className="text-xs text-gray-400">
+                      Powered by {modelName}
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
           )}
@@ -183,7 +183,7 @@ export default function Home() {
         ))}
 
           {status === 'submitted' && (
-            <LoadingIndicator message="SEARCHING..." />
+            <LoadingIndicator message="THINKING..." />
           )}
           {status === 'error' && (
             <div className="bg-[#ff4000] border-4 border-white p-6 text-white">
