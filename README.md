@@ -1,233 +1,142 @@
-# CineMatch AI - Workshop Starter Project
+# 🏗️ Revit Assistant
 
-Welcome to **React Ladies 2025 - Full-stack AI Agents Workshop**! 🎬
+Your AI companion for Revit. Get instant answers to modeling questions, workflow guidance, and troubleshooting help - no coding required!
 
-This is your starter project for building CineMatch AI, a complete AI-powered movie assistant using Next.js, React, Vercel AI SDK, and Anthropic Claude.
+## 🎯 What It Does
 
-## 🚀 What You'll Build
+Revit Assistant is an AI agent designed for **Revit users** who want to work smarter. It uses autonomous AI with tool-calling to:
 
-In this workshop, you'll create a fully functional AI movie assistant featuring:
+- 🔍 Search official Revit help and documentation
+- 📋 Find step-by-step workflows and tutorials
+- ✨ Discover best practices and standards
+- 🔧 Troubleshoot errors and performance issues
+- 📚 Access 81+ curated MEP resources
 
-- **Streaming Chat Interfaces** - Real-time conversations with Claude about movies
-- **Structured Data Generation** - AI-curated movie watchlists with Zod schemas
-- **Generative UI** - Dynamic component selection by AI using discriminated unions
-- **Autonomous Agents** - Multi-step workflows with real TMDB API integration
+The agent understands your question, searches multiple sources (including a curated database of 81 Revit MEP resources), and gives you clear, practical answers - **no programming knowledge needed**.
 
-## 📋 Prerequisites
+## ✨ Features
 
-Before starting the workshop, make sure you have:
+- **Smart AI Agent** - GPT-4o powered with autonomous tool calling
+- **Curated Resources** - 81 handpicked Revit MEP tutorials and guides
+- **Response Caching** - Fast repeat queries with intelligent caching
+- **Clean UI/UX** - Minimalist, professional design for BIM professionals
+- **Real-time Streaming** - See answers as they're generated
 
-- **Node.js 18+** installed ([Download here](https://nodejs.org/))
-- **Code Editor** (VS Code recommended)
-- **Git** installed
-- **OpenAI API key** ([get one here](https://platform.openai.com/api-keys))
-- **TMDB API Key** ([Get free key here](https://www.themoviedb.org/settings/api)) - takes 2 minutes!
+## 👥 Who It's For
 
-## 🛠️ Setup Instructions
+- **Architects & Engineers** - Using Revit daily for design
+- **BIM Coordinators** - Managing projects and standards
+- **MEP Engineers** - Working with plumbing, HVAC, and electrical systems
+- **Revit Modelers** - Creating and editing families
+- **Anyone learning Revit** - From beginners to advanced users
 
-### 1. Clone or Download This Repository
+**Not for developers** - This tool focuses on using Revit's UI and built-in features, not coding or API development.
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Node.js 18+ ([Download](https://nodejs.org/))
+- OpenAI API key ([Get one](https://platform.openai.com/api-keys))
+
+### Local Development
 
 ```bash
-# If cloning from GitHub
-git clone https://github.com/nirkaufman/cinematch-ai-starter
-cd cinematch-ai-starter
+# Clone the repository
+git clone <your-repo-url>
+cd revit-ai
 
-# Or if you downloaded the zip, extract it and navigate to the folder
-```
-
-### 2. Install Dependencies
-
-```bash
+# Install dependencies
 npm install
-```
 
-This will install all required packages:
-- `next` - Next.js 14 framework
-- `react` & `react-dom` - React 18
-- `ai` - Vercel AI SDK
-- `@ai-sdk/openai` - OpenAI provider for AI SDK
-- `zod` - Schema validation
-- TypeScript, Tailwind CSS, and other dev dependencies
-
-### 3. Configure Environment Variables
-
-**Important:** You need API keys to use the AI features!
-
-1. Copy the example environment file:
-```bash
+# Configure environment
 cp .env.local.example .env.local
-```
+# Edit .env.local and add your OPENAI_API_KEY
 
-2. Open `.env.local` and add your API keys:
-
-```env
-OPENAI_API_KEY=your_actual_openai_key
-TMDB_API_KEY=your_actual_tmdb_key
-```
-
-#### How to Get Your API Keys:
-
-**OpenAI API Key:**
-1. Go to [https://platform.openai.com/api-keys](https://console.anthropic.com/)
-2. Sign up or log in
-3. Navigate to API Keys section
-4. Create a new API key
-5. Copy and paste it into `.env.local`
-
-**TMDB API Key:**
-1. Go to [https://www.themoviedb.org/signup](https://www.themoviedb.org/signup)
-2. Create a free account
-3. Go to Settings → API
-4. Request an API key (choose "Developer" option)
-5. Fill out the simple form (takes 2 minutes)
-6. Copy the API key and paste it into `.env.local`
-
-### 4. Start the Development Server
-
-```bash
+# Start the development server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser. You should see the workshop landing page!
+Open **http://localhost:3000** in your browser.
 
-## 📁 Project Structure
+## 🌐 Deploy to Vercel
 
-```
-cinematch-ai-starter/
-├── app/
-│   ├── layout.tsx          # Root layout
-│   ├── page.tsx            # Landing page
-│   └── globals.css         # Global styles with Tailwind
-├── workshop-snippets/      # 📦 All code snippets for the workshop
-│   ├── components/         # Pre-built UI components
-│   │   ├── MovieCard.tsx
-│   │   ├── ChatMessage.tsx
-│   │   ├── ToolInvocation.tsx
-│   │   ├── LoadingIndicator.tsx
-│   │   ├── ChatInput.tsx
-│   │   └── MovieUIComponents.tsx
-│   ├── api-routes/         # Example API route implementations
-│   │   ├── chat-basic-route.ts
-│   │   ├── chat-agent-route.ts
-│   │   ├── watchlist-route.ts
-│   │   └── movie-ui-route.ts
-│   ├── pages/              # Example page implementations
-│   │   ├── chat-page.tsx
-│   │   ├── chat-agent-page.tsx
-│   │   ├── watchlist-page.tsx
-│   │   └── movie-ui-page.tsx
-│   └── README.md           # Guide for using snippets
-├── .env.local.example      # Environment variables template
-├── .gitignore              # Git ignore rules
-├── package.json            # Project dependencies
-└── README.md               # This file!
-```
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=<your-repo-url>)
 
-## 🎯 Workshop Modules
+### Deployment Steps
 
-The workshop is divided into three main sections:
+1. **Push to GitHub**
+   ```bash
+   git add .
+   git commit -m "Ready for deployment"
+   git push origin main
+   ```
 
-### Module 1: Foundation - Movie Chat Interface
-- Set up streaming chat with Claude
-- Implement basic movie recommendations
-- Apply prompt engineering techniques
+2. **Deploy on Vercel**
+   - Go to [vercel.com](https://vercel.com)
+   - Import your GitHub repository
+   - Add environment variable: `OPENAI_API_KEY`
+   - Click "Deploy"
 
-### Module 2: Structured Data & Generative UI
-- Generate structured watchlists with Zod
-- Create discriminated unions for UI selection
-- Build dynamic component rendering
+3. **Environment Variables**
+   Make sure to add in Vercel dashboard:
+   - `OPENAI_API_KEY` - Your OpenAI API key
 
-### Module 3: Autonomous Movie Agent
-- Integrate real TMDB API
-- Implement tool calling with multiple tools
-- Visualize agent behavior in the UI
+## 💬 Example Questions
 
-## 📚 Using Workshop Snippets
+Try asking about:
 
-All UI components and code examples are available in the `workshop-snippets/` folder. During the workshop, you'll copy and adapt these snippets as needed.
+- **Modeling**: "How do I create curtain walls with custom patterns?"
+- **Families**: "What's the best way to create a parametric family?"
+- **Documentation**: "How can I automatically number my sheets?"
+- **Performance**: "Why is my Revit model running slow?"
+- **MEP**: "How do I configure sanitary pipe slopes?"
+- **Worksharing**: "What are best practices for worksets?"
 
-See `workshop-snippets/README.md` for detailed information about each component and how to use them.
+## 🔧 How It Works
 
-## 🔧 Tech Stack
+The agent uses 4 specialized tools:
 
-- **Next.js 14** - React framework with App Router
-- **React 18** - UI library
-- **TypeScript** - Type safety
-- **Tailwind CSS** - Utility-first styling
-- **Vercel AI SDK** - AI integration made easy
-- **OpenAI Models** - Advanced language model
-- **Zod** - Schema validation
-- **TMDB API** - Real movie data
+1. **searchRevitHelp** - Searches official documentation and curated resources
+2. **findWorkflowSolutions** - Finds tutorials and step-by-step guides
+3. **getBestPractices** - Provides BIM standards and recommendations
+4. **troubleshootIssues** - Helps solve common problems
 
-## ⚡ Available Scripts
+All responses are cached for 1-4 hours depending on the tool, making repeat queries instant.
 
-```bash
-npm run dev      # Start development server
-npm run build    # Build for production
-npm run start    # Start production server
-npm run lint     # Run ESLint
-```
+## 📦 Tech Stack
 
-## 🐛 Troubleshooting
+- **Framework**: Next.js 15 with App Router
+- **AI**: OpenAI GPT-4o with Vercel AI SDK
+- **Styling**: Tailwind CSS
+- **Deployment**: Vercel
+- **Caching**: In-memory with TTL
 
-### Dependencies Won't Install
-```bash
-# Clear npm cache and try again
-npm cache clean --force
-rm -rf node_modules package-lock.json
-npm install
-```
+## 📚 Resources Database
 
-### Development Server Won't Start
-- Make sure port 3000 is not in use
-- Check that Node.js version is 18 or higher: `node -v`
-- Verify all dependencies installed successfully
+The project includes 81 curated Revit MEP resources covering:
+- Revit MEP best practices
+- Plumbing system configuration
+- Pipe slope and sizing
+- View templates and project setup
+- Drainage systems
+- Worksets and worksharing
+- And much more!
 
-### API Errors
-- Ensure `.env.local` file exists in the root directory
-- Verify API keys are correct (no extra spaces or quotes)
-- Restart the dev server after adding environment variables
-- Check that your Anthropic API key has credits available
+## 🔒 Security
 
-### TMDB API Issues
-- Verify your TMDB API key is activated (can take 15 minutes after signup)
-- Check that you're using the API key, not the API Read Access Token
-- Ensure you've accepted the API terms of service
+- Environment variables are never committed (`.env*.local` in `.gitignore`)
+- API keys are only stored in Vercel environment variables
+- No sensitive data is logged or cached
 
-### TypeScript Errors
-- Run `npm run build` to check for type errors
-- Make sure all dependencies are installed
-- Restart your code editor's TypeScript server
+## 📄 License
 
-## 📖 Resources
+MIT License - feel free to use for your projects!
 
-- [Vercel AI SDK Documentation](https://sdk.vercel.ai/docs)
-- [TMDB API Documentation](https://developers.themoviedb.org/3)
-- [Next.js Documentation](https://nextjs.org/docs)
-- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
+## 🤝 Contributing
 
-## 🎓 Workshop Tips
-
-1. **Follow Along** - Code alongside the instructor for best results
-2. **Ask Questions** - No question is too small!
-3. **Experiment** - Try modifying prompts and parameters
-4. **Use Snippets** - Save time by using pre-built components
-5. **Have Fun** - You're building something cool! 🚀
-
-## 📝 License
-
-This workshop starter project is provided for educational purposes.
-
-- Vercel AI SDK: Apache 2.0
-- Next.js: MIT License
-- See respective libraries for their licenses
-
-## 👨‍🏫 Instructor
-
-**Nir Kaufman** | 2025
+Contributions are welcome! Please feel free to submit a Pull Request.
 
 ---
 
-**Ready to build your AI movie assistant?** Let's get started! 🎬✨
-
-If you encounter any issues during setup, please let the instructor know before the workshop begins.
+**Built with ❤️ for the BIM community**

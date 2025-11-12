@@ -1,0 +1,594 @@
+{
+  "resources": [
+    {
+      "title": "7 Tips I wish I knew sooner on Revit MEP",
+      "domain": "mesh-energy.com",
+      "url": "https://mesh-energy.com/",
+      "categories": [
+        "Revit MEP best practices checklist"
+      ]
+    },
+    {
+      "title": "Adding Plumbing Systems in Revit MEP",
+      "domain": "mgsglobalgroup.com",
+      "url": "https://mgsglobalgroup.com/",
+      "categories": [
+        "Revit MEP plumbing initial configuration settings"
+      ]
+    },
+    {
+      "title": "Adding sanitary sloped piping",
+      "domain": "linkedin.com",
+      "url": "https://linkedin.com/",
+      "categories": [
+        "Pipe slope configuration (sanitary)"
+      ]
+    },
+    {
+      "title": "Applying view templates to views and view types",
+      "domain": "autodesk.com",
+      "url": "https://autodesk.com/",
+      "categories": [
+        "Revit MEP view templates system browser"
+      ]
+    },
+    {
+      "title": "Autodesk REVIT MEP Plumbing Design Plugin",
+      "domain": "hidrasoftware.com",
+      "url": "https://hidrasoftware.com/",
+      "categories": [
+        "Revit MEP drainage systems (official docs + best practices)"
+      ]
+    },
+    {
+      "title": "Autodesk REVIT MEP Plumbing Design Plugin | HidraSoftware",
+      "domain": "hidrasoftware.com",
+      "url": "https://hidrasoftware.com/",
+      "categories": [
+        "Revit MEP plumbing initial configuration settings"
+      ]
+    },
+    {
+      "title": "Autodesk® Revit® MEP Templates: Increasing Productivity",
+      "domain": "autodesk.com",
+      "url": "https://autodesk.com/",
+      "categories": [
+        "Autodesk Revit MEP templates project setup",
+        "Revit MEP best practices checklist"
+      ]
+    },
+    {
+      "title": "Best Practices for Revit Cloud Worksharing",
+      "domain": "cadtrainingonline.com",
+      "url": "https://cadtrainingonline.com/",
+      "categories": [
+        "Worksets / Worksharing"
+      ]
+    },
+    {
+      "title": "Collaborate with ease: setting up and using worksharing",
+      "domain": "linkedin.com",
+      "url": "https://linkedin.com/",
+      "categories": [
+        "Worksets / Worksharing"
+      ]
+    },
+    {
+      "title": "Complete Guide to MEP in Revit",
+      "domain": "buildingcalculators.com",
+      "url": "https://buildingcalculators.com/",
+      "categories": [
+        "Revit MEP view templates system browser"
+      ]
+    },
+    {
+      "title": "Create a Sanitary System",
+      "domain": "autodesk.com",
+      "url": "https://autodesk.com/",
+      "categories": [
+        "Pipe slope configuration (sanitary)"
+      ]
+    },
+    {
+      "title": "Create a Sanitary System | Autodesk Knowledge Network",
+      "domain": "autodesk.com",
+      "url": "https://autodesk.com/",
+      "categories": [
+        "Pipe slope configuration (sanitary)"
+      ]
+    },
+    {
+      "title": "Creating Sheet Views and View Templates ...",
+      "domain": "vdci.edu",
+      "url": "https://vdci.edu/",
+      "categories": [
+        "Revit MEP view templates system browser"
+      ]
+    },
+    {
+      "title": "Ductwork Modeling & Fabrication with Revit MEP",
+      "domain": "truecadd.com",
+      "url": "https://truecadd.com/",
+      "categories": [
+        "Revit MEP best practices checklist"
+      ]
+    },
+    {
+      "title": "Guide to Enable Revit Worksharing",
+      "domain": "seiler-ds.com",
+      "url": "https://seiler-ds.com/",
+      "categories": [
+        "Worksets / Worksharing"
+      ]
+    },
+    {
+      "title": "How Revit BIM improved plumbing system designs",
+      "domain": "hitechcaddservices.com",
+      "url": "https://hitechcaddservices.com/",
+      "categories": [
+        "Revit MEP drainage systems (official docs + best practices)"
+      ]
+    },
+    {
+      "title": "How To Add Sanitary Sloped Piping In Revit",
+      "domain": "revit.news",
+      "url": "https://revit.news/",
+      "categories": [
+        "Pipe slope configuration (sanitary)"
+      ]
+    },
+    {
+      "title": "How to stay on the slope?",
+      "domain": "revitforum.org",
+      "url": "https://revitforum.org/",
+      "categories": [
+        "Pipe slope configuration (sanitary)"
+      ]
+    },
+    {
+      "title": "How to Use Worksets in Revit - LazyBim",
+      "domain": "lazybim.com",
+      "url": "https://lazybim.com/",
+      "categories": [
+        "Worksets / Worksharing"
+      ]
+    },
+    {
+      "title": "Inside the System: View Templates",
+      "domain": "typepad.com",
+      "url": "https://typepad.com/",
+      "categories": [
+        "Revit MEP view templates system browser"
+      ]
+    },
+    {
+      "title": "Learn Revit MEP",
+      "domain": "vdci.edu",
+      "url": "https://vdci.edu/",
+      "categories": [
+        "Revit MEP drainage systems (official docs + best practices)"
+      ]
+    },
+    {
+      "title": "Mastering Revit MEP: Sanitary System Slope Piping",
+      "domain": "nobledesktop.com",
+      "url": "https://nobledesktop.com/",
+      "categories": [
+        "Pipe slope configuration (sanitary)"
+      ]
+    },
+    {
+      "title": "Mastering Revit MEP: Sanitary System Slope Piping | VDCI",
+      "domain": "vdci.edu",
+      "url": "https://vdci.edu/",
+      "categories": [
+        "Pipe slope configuration (sanitary)"
+      ]
+    },
+    {
+      "title": "Maximizing Revit MEP",
+      "domain": "autodesk.com",
+      "url": "https://autodesk.com/",
+      "categories": [
+        "Revit MEP best practices checklist"
+      ]
+    },
+    {
+      "title": "Mechanical Settings - Modelical",
+      "domain": "modelical.com",
+      "url": "https://modelical.com/",
+      "categories": [
+        "Revit MEP plumbing initial configuration settings"
+      ]
+    },
+    {
+      "title": "MEP Fabrication Configuration - Revit Forum",
+      "domain": "revitforum.org",
+      "url": "https://revitforum.org/",
+      "categories": [
+        "Revit MEP plumbing initial configuration settings"
+      ]
+    },
+    {
+      "title": "MEP Systems",
+      "domain": "autodesk.com",
+      "url": "https://autodesk.com/",
+      "categories": [
+        "Revit MEP drainage systems (official docs + best practices)"
+      ]
+    },
+    {
+      "title": "MEP WORK: Revit MEP Systems Templates",
+      "domain": "mepwork.com",
+      "url": "https://mepwork.com/",
+      "categories": [
+        "Autodesk Revit MEP templates project setup"
+      ]
+    },
+    {
+      "title": "MEP-BIM-Guru: Revit MEP Template",
+      "domain": "blogspot.com",
+      "url": "https://blogspot.com/",
+      "categories": [
+        "Revit MEP view templates system browser"
+      ]
+    },
+    {
+      "title": "Modeling Plumbing Systems in Revit MEP",
+      "domain": "pluralsight.com",
+      "url": "https://pluralsight.com/",
+      "categories": [
+        "Revit MEP plumbing initial configuration settings"
+      ]
+    },
+    {
+      "title": "Modeling Slope Piping Step by Step Guide",
+      "domain": "nobledesktop.com",
+      "url": "https://nobledesktop.com/",
+      "categories": [
+        "Pipe slope configuration (sanitary)"
+      ]
+    },
+    {
+      "title": "Modifying pipe direction and slope",
+      "domain": "autodesk.com",
+      "url": "https://autodesk.com/",
+      "categories": [
+        "Pipe slope configuration (sanitary)"
+      ]
+    },
+    {
+      "title": "Overview of worksharing and worksets",
+      "domain": "linkedin.com",
+      "url": "https://linkedin.com/",
+      "categories": [
+        "Worksets / Worksharing"
+      ]
+    },
+    {
+      "title": "Pipe Sizing and Calculation Methods",
+      "domain": "autodesk.com",
+      "url": "https://autodesk.com/",
+      "categories": [
+        "Pipe sizing (drainage & stormwater)"
+      ]
+    },
+    {
+      "title": "Pipe Sizing Examples",
+      "domain": "autodesk.com",
+      "url": "https://autodesk.com/",
+      "categories": [
+        "Pipe sizing (drainage & stormwater)"
+      ]
+    },
+    {
+      "title": "Pipe sizing in Revit - Revit Forum",
+      "domain": "revitforum.org",
+      "url": "https://revitforum.org/",
+      "categories": [
+        "Pipe sizing (drainage & stormwater)"
+      ]
+    },
+    {
+      "title": "Plumbing Systems design with Revit MEP",
+      "domain": "nzizaglobal.com",
+      "url": "https://nzizaglobal.com/",
+      "categories": [
+        "Revit MEP drainage systems (official docs + best practices)"
+      ]
+    },
+    {
+      "title": "Plumbing Systems Using Revit | Online Course",
+      "domain": "vdci.edu",
+      "url": "https://vdci.edu/",
+      "categories": [
+        "Revit MEP drainage systems (official docs + best practices)"
+      ]
+    },
+    {
+      "title": "Project and Template Standards in Revit MEP",
+      "domain": "symetri.co.uk",
+      "url": "https://symetri.co.uk/",
+      "categories": [
+        "Revit MEP view templates system browser",
+        "Autodesk Revit MEP templates project setup"
+      ]
+    },
+    {
+      "title": "Revit for MEP - Comprehensive Guide",
+      "domain": "autocadeverything.com",
+      "url": "https://autocadeverything.com/",
+      "categories": [
+        "Revit MEP drainage systems (official docs + best practices)"
+      ]
+    },
+    {
+      "title": "Revit for MEP Engineering",
+      "domain": "autodesk.com",
+      "url": "https://autodesk.com/",
+      "categories": [
+        "Revit MEP drainage systems (official docs + best practices)"
+      ]
+    },
+    {
+      "title": "Revit for MEP Engineering | Mechanical, Electrical, Plumbing",
+      "domain": "autodesk.com",
+      "url": "https://autodesk.com/",
+      "categories": [
+        "Revit MEP plumbing initial configuration settings"
+      ]
+    },
+    {
+      "title": "Revit MEP - Modelical",
+      "domain": "modelical.com",
+      "url": "https://modelical.com/",
+      "categories": [
+        "Revit MEP plumbing initial configuration settings",
+        "Revit MEP best practices checklist"
+      ]
+    },
+    {
+      "title": "Revit MEP - Plumbing Course | Balkan Architect",
+      "domain": "balkanarchitect.com",
+      "url": "https://balkanarchitect.com/",
+      "categories": [
+        "Revit MEP plumbing initial configuration settings"
+      ]
+    },
+    {
+      "title": "Revit MEP Checklist: Project Setup to Final Documentation",
+      "domain": "cadtrainingonline.com",
+      "url": "https://cadtrainingonline.com/",
+      "categories": [
+        "Revit MEP best practices checklist"
+      ]
+    },
+    {
+      "title": "Revit MEP Modeling: 5 Essential Tips",
+      "domain": "vocal.media",
+      "url": "https://vocal.media/",
+      "categories": [
+        "Revit MEP best practices checklist"
+      ]
+    },
+    {
+      "title": "Revit MEP tutorial: Create a new project and link architecture model",
+      "domain": "cad-notes.com",
+      "url": "https://cad-notes.com/",
+      "categories": [
+        "Autodesk Revit MEP templates project setup"
+      ]
+    },
+    {
+      "title": "Revit MEP tutorial: Creating Drain Route",
+      "domain": "cad-notes.com",
+      "url": "https://cad-notes.com/",
+      "categories": [
+        "Revit MEP drainage systems (official docs + best practices)",
+        "Pipe sizing (drainage & stormwater)"
+      ]
+    },
+    {
+      "title": "Revit OpEd: Revit MEP - Sanitary Pipe and Sizing",
+      "domain": "blogspot.com",
+      "url": "https://blogspot.com/",
+      "categories": [
+        "Pipe sizing (drainage & stormwater)"
+      ]
+    },
+    {
+      "title": "Revit Pipe Families",
+      "domain": "revitworks.com",
+      "url": "https://revitworks.com/",
+      "categories": [
+        "Pipe sizing (drainage & stormwater)"
+      ]
+    },
+    {
+      "title": "Revit Templates for Better MEP Fabrication",
+      "domain": "autodesk.com",
+      "url": "https://autodesk.com/",
+      "categories": [
+        "Autodesk Revit MEP templates project setup"
+      ]
+    },
+    {
+      "title": "Revit Tip: Mastering Revit Worksets",
+      "domain": "novedge.com",
+      "url": "https://novedge.com/",
+      "categories": [
+        "Worksets / Worksharing"
+      ]
+    },
+    {
+      "title": "Revit Tip: Maximizing Efficiency with Revit MEP",
+      "domain": "novedge.com",
+      "url": "https://novedge.com/",
+      "categories": [
+        "Revit MEP best practices checklist"
+      ]
+    },
+    {
+      "title": "Revit Training | Flow and Return Piping Systems in Revit MEP",
+      "domain": "symetri.co.uk",
+      "url": "https://symetri.co.uk/",
+      "categories": [
+        "Revit MEP plumbing initial configuration settings"
+      ]
+    },
+    {
+      "title": "Revit Worksharing: Central Model vs. Cloud Model",
+      "domain": "mgfx.co.za",
+      "url": "https://mgfx.co.za/",
+      "categories": [
+        "Worksets / Worksharing"
+      ]
+    },
+    {
+      "title": "Set Up the MEP Project",
+      "domain": "autodesk.com",
+      "url": "https://autodesk.com/",
+      "categories": [
+        "Autodesk Revit MEP templates project setup"
+      ]
+    },
+    {
+      "title": "Setting up a plumbing view - Revit MEP Video Tutorial",
+      "domain": "linkedin.com",
+      "url": "https://linkedin.com/",
+      "categories": [
+        "Revit MEP plumbing initial configuration settings"
+      ]
+    },
+    {
+      "title": "Setting Up a Revit MEP Project: Starting from a Template",
+      "domain": "vdci.edu",
+      "url": "https://vdci.edu/",
+      "categories": [
+        "Autodesk Revit MEP templates project setup"
+      ]
+    },
+    {
+      "title": "Sewer - Sewage and Rainwater Drainage Piping",
+      "domain": "autodesk.com",
+      "url": "https://autodesk.com/",
+      "categories": [
+        "Pipe sizing (drainage & stormwater)"
+      ]
+    },
+    {
+      "title": "Solved: Changing Pipe Slope in Revit",
+      "domain": "autodesk.com",
+      "url": "https://autodesk.com/",
+      "categories": [
+        "Pipe slope configuration (sanitary)"
+      ]
+    },
+    {
+      "title": "Solved: how to create Plan views ...",
+      "domain": "autodesk.com",
+      "url": "https://autodesk.com/",
+      "categories": [
+        "Revit MEP view templates system browser"
+      ]
+    },
+    {
+      "title": "Solved: Storm Drainage Area Calculation and Sizing",
+      "domain": "autodesk.com",
+      "url": "https://autodesk.com/",
+      "categories": [
+        "Pipe sizing (drainage & stormwater)"
+      ]
+    },
+    {
+      "title": "Templates - Proper Procedures",
+      "domain": "revitforum.org",
+      "url": "https://revitforum.org/",
+      "categories": [
+        "Autodesk Revit MEP templates project setup"
+      ]
+    },
+    {
+      "title": "The BIM library for MEP engineers",
+      "domain": "mepcontent.com",
+      "url": "https://mepcontent.com/",
+      "categories": [
+        "Revit MEP drainage systems (official docs + best practices)"
+      ]
+    },
+    {
+      "title": "Tips to Leverage Data Efficiently in Revit MEP",
+      "domain": "augi.com",
+      "url": "https://augi.com/",
+      "categories": [
+        "Revit MEP view templates system browser"
+      ]
+    },
+    {
+      "title": "Top 10 Tips for Building Plumbing Models",
+      "domain": "autodesk.com",
+      "url": "https://autodesk.com/",
+      "categories": [
+        "Revit MEP best practices checklist"
+      ]
+    },
+    {
+      "title": "Use Pipe Sizing",
+      "domain": "autodesk.com",
+      "url": "https://autodesk.com/",
+      "categories": [
+        "Pipe sizing (drainage & stormwater)"
+      ]
+    },
+    {
+      "title": "Using Revit MEP - Making projects more efficient",
+      "domain": "revitforum.org",
+      "url": "https://revitforum.org/",
+      "categories": [
+        "Revit MEP best practices checklist"
+      ]
+    },
+    {
+      "title": "Utilising Autodesk Revit Worksets for Worksharing",
+      "domain": "manandmachine.co.uk",
+      "url": "https://manandmachine.co.uk/",
+      "categories": [
+        "Worksets / Worksharing"
+      ]
+    },
+    {
+      "title": "What To Put In A Revit Mep Template | Project Browser Video",
+      "domain": "graitec.com",
+      "url": "https://graitec.com/",
+      "categories": [
+        "Revit MEP view templates system browser",
+        "Autodesk Revit MEP templates project setup"
+      ]
+    },
+    {
+      "title": "Working with MEP view templates in Revit",
+      "domain": "autodesk.com",
+      "url": "https://autodesk.com/",
+      "categories": [
+        "Revit MEP view templates system browser",
+        "Autodesk Revit MEP templates project setup"
+      ]
+    },
+    {
+      "title": "Worksets and worksharing - Revit Forum",
+      "domain": "revitforum.org",
+      "url": "https://revitforum.org/",
+      "categories": [
+        "Worksets / Worksharing"
+      ]
+    },
+    {
+      "title": "Worksharing - Modelical",
+      "domain": "modelical.com",
+      "url": "https://modelical.com/",
+      "categories": [
+        "Worksets / Worksharing"
+      ]
+    }
+  ]
+}
