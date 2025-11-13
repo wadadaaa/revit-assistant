@@ -195,8 +195,8 @@ export default function Home() {
       </div>
 
       {/* Input Form */}
-      <div className="bg-white border-t border-gray-200">
-        <div className="max-w-5xl mx-auto px-6 py-4">
+      <div className="bg-white border-t border-gray-200 sticky bottom-0 safe-area-bottom">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
           <ChatInput
             value={input}
             onChange={(e) => setInput(e.currentTarget.value)}

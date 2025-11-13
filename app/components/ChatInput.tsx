@@ -12,20 +12,21 @@ interface ChatInputProps {
 export function ChatInput({ value, onSubmit, onChange, disabled, placeholder }: ChatInputProps) {
   return (
     <form onSubmit={onSubmit} className="relative">
-      <div className="flex items-center gap-2 bg-white border border-gray-300 rounded-xl px-4 py-3 shadow-sm focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100 transition-all">
+      <div className="flex items-center gap-2 bg-white border border-gray-300 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 shadow-sm focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100 transition-all">
         <input
           value={value}
           onChange={onChange}
           placeholder={placeholder || 'Ask about Revit, BIM, or modeling...'}
-          className="flex-1 bg-transparent text-gray-900 placeholder:text-gray-400 focus:outline-none text-base"
+          className="flex-1 bg-transparent text-gray-900 placeholder:text-gray-400 focus:outline-none text-base sm:text-base"
           disabled={disabled}
           autoComplete="off"
+          style={{ fontSize: '16px' }}
         />
 
         <button
           type="submit"
           disabled={disabled || !value.trim()}
-          className="px-4 py-2 bg-blue-600 text-white hover:bg-blue-700 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed transition-colors font-medium text-sm rounded-lg"
+          className="px-3 sm:px-4 py-2 bg-blue-600 text-white hover:bg-blue-700 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed transition-colors font-medium text-sm rounded-lg flex-shrink-0"
           title="Send message"
         >
           {disabled ? (
